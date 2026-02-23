@@ -3,7 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { NeonAuthUIProvider } from "@neondatabase/auth/react";
 import { authClient } from "@/lib/auth/client";
-
+import { TooltipProvider } from "@/components/ui/tooltip"
+import { Toaster } from "@/components/ui/sonner";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -37,8 +38,11 @@ export default function RootLayout({
 
 
 
+          <TooltipProvider>
+            {children}
+            <Toaster position="top-right" richColors/>
+          </TooltipProvider>
 
-          {children}
         </NeonAuthUIProvider>
       </body>
     </html>

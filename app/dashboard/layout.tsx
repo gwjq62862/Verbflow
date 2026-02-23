@@ -1,5 +1,9 @@
 
+
+
+import SidebarPage from '@/components/sidebar/Sidebar';
 import { auth } from '@/lib/auth/server';
+
 import { redirect } from 'next/navigation';
 
 export default async function AdminLayout({
@@ -10,8 +14,15 @@ export default async function AdminLayout({
     const { data: session } = await auth.getSession();
 
     if (session?.user?.role !== 'admin') {
-        redirect('/dashboard');
+        redirect('/');
     }
 
-    return <>{children}</>;
+    return (
+        <>
+            <SidebarPage>
+                {children}
+            </SidebarPage>
+
+        </>
+    )
 }
